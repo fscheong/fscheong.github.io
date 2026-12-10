@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Foong Soon Cheong</title>
+  <meta name="description" content="Foong Soon Cheong: research in accounting and finance, education, and teaching.">
+  <style>
+    :root {
+      --bg: #efe9dd;
+      --text: #2b2620;
+      --muted: #6f675b;
+      --rule: #dcd3c3;
+      --accent: #6e2b1f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #171614;
+        --text: #e9e4da;
+        --muted: #a29b8f;
+        --rule: #3a3631;
+        --accent: #dc9585;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #171614;
+      --text: #e9e4da;
+      --muted: #a29b8f;
+      --rule: #3a3631;
+      --accent: #dc9585;
+    }
+
+    * { box-sizing: border-box; }
+    ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 1.1875rem/1.4 "Times New Roman", Times, serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 2.25rem 1rem 2.5rem;
+    }
+    p, li { text-wrap: pretty; }
+    p { margin: 0.4rem 0; }
+
+    h1, h2 {
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    /* The page's one rule: a hairline under the name, fading out to the right */
+    h1::after {
+      content: "";
+      display: block;
+      height: 1px;
+      margin-top: 0.6rem;
+      background: linear-gradient(to right, var(--accent), transparent);
+      opacity: 0.6;
+    }
+    h1 {
+      margin: 0 0 0.8rem;
+      font-size: clamp(2.4rem, 7vw, 3.4rem);
+      letter-spacing: 0.01em;
+    }
+    h2 {
+      margin: 1.5rem 0 0.3rem;
+      font-size: 1.75rem;
+      font-variant: small-caps;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      transition: color 0.15s, text-decoration-color 0.15s;
+    }
+    a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+    strong {
+      font-weight: 400;
+      font-variant: small-caps;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    /* Lists with a quiet dash, hung in the margin */
+    ul {
+      margin: 0.3rem 0;
+      padding-left: 1.2rem;
+      list-style: none;
+    }
+    ul li { position: relative; margin-bottom: 0.05rem; }
+    ul li::before {
+      content: "–";
+      position: absolute;
+      left: -1.2rem;
+      color: var(--muted);
+    }
+
+    /* Folding sections: a small chevron that turns when open */
+    details { margin: 0.1rem 0; }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 0 0 0 1.2rem;
+      position: relative;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+      content: "›";
+      position: absolute;
+      left: 0.1rem;
+      color: var(--accent);
+      transition: transform 0.15s;
+    }
+    details[open] > summary::before { transform: rotate(90deg); }
+    summary:hover { color: var(--accent); }
+    details > ul,
+    details > div {
+      margin: 0.1rem 0 0.4rem 1.2rem;
+    }
+    details.degree > ul { color: var(--muted); }
+    /* An open summary's text sits beside a hairline, set off from the page */
+    details > div > details > div {
+      padding-left: 1rem;
+      border-left: 1px solid var(--rule);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Foong Soon Cheong</h1>
+
+    <h2>Education</h2>
+    <details class="degree" open>
+      <summary>PhD, Yale School of Management, Yale University</summary>
+      <ul>
+        <li>Thesis Chair: Jacob Thomas, Williams Brothers Professor of Accounting and Finance, Yale University</li>
+        <li>Teaching Fellow for Statistics (PhD), Experimental Economics (PhD), Operations Analysis &amp; Strategy
+          (MBA), Security Analysis (MBA), Valuation II (MBA), Financial Accounting (MBA), and Making
+          Decisions/Spreadsheets (MBA)</li>
+      </ul>
+    </details>
+    <details class="degree">
+      <summary>M.E., High Performance Computing, National University of Singapore</summary>
+      <ul>
+        <li>Thesis Chair: Dimitris Bertsimas, Boeing Professor of Operations Research, MIT</li>
+      </ul>
+    </details>
+    <details class="degree">
+      <summary>B.E., Electrical Engineering, National University of Singapore</summary>
+      <ul>
+        <li>Carnegie Mellon University (one-year exchange)</li>
+        <li>Singapore Robotics Games, 2nd prize (team), pole-balancing robot</li>
+      </ul>
+    </details>
+    <p>Chartered Accountant (Singapore) and CPA (ASEAN)</p>
+
+    <h2>Research</h2>
+    <p>I have presented my research at the University of Chicago’s <em>Journal of Accounting Research</em> (JAR)
+      annual conference, which selects only six papers for presentation each year.</p>
+    <p>I have also presented at the <a href="https://x.com/EdukCircle/status/1464379770800508930" target="_blank"
+      rel="noopener">Accounting and Finance Convention</a>, which featured only six presenters in total, including
+      faculty from Wharton, Stanford, Harvard, and NUS.</p>
+    <p>See <a href="https://scholar.google.com/citations?user=JSAW60UAAAAJ&amp;hl=en" target="_blank"
+      rel="noopener">Google Scholar</a> and <a href="https://orcid.org/0000-0003-3853-4625" target="_blank"
+      rel="noopener">ORCID</a>.</p>
+
+    <details>
+      <summary>Summaries of selected research</summary>
+      <div>
+        <details class="degree">
+          <summary>Accumulated Depreciation</summary>
+          <div>
+            <p><strong>Research question:</strong> Does the market fully price the information in accumulated
+              depreciation?</p>
+            <p><strong>Motivation:</strong> Accumulated depreciation summarizes the cumulative outcome of a firm’s
+              investment and asset-retirement decisions, yet it is usually buried in the footnotes rather than shown
+              on the balance sheet. To the extent that investors underreact to footnote disclosures because they
+              impose extra processing costs, the signal may be priced only gradually.</p>
+            <p><strong>Main findings:</strong> AD is defined as accumulated depreciation scaled by long-term assets.
+              Firms with extremely low AD earn significantly lower future returns, and a long-short strategy yields
+              roughly 10.8 percent annualized, driven by the low-AD firms. These firms subsequently expand
+              aggressively but unprofitably, retire assets at unusually high rates despite already owning new assets,
+              and miss earnings forecasts more often. The results survive controls for standard risk factors,
+              anomalies, and governance measures.</p>
+            <p><strong>Implications:</strong> Extremely low accumulated depreciation is a useful warning signal of
+              value-destroying managerial behavior. It is consistent with firms that have high agency costs, where
+              managers retire old assets and replace them with newer, glitzier ones.</p>
+            <p><strong>Difference from existing agency-cost research:</strong> Prior work tends to presume that power
+              corrupts and harms shareholders, ignoring the possibility of a “benevolent dictator.” Proxies for agency
+              costs tend to measure governance structures (e.g., staggered boards) that capture the
+              <em>potential</em> for entrenchment. AD instead reflects the <em>realized</em> outcome. It is also a
+              cumulative stock variable since the firm’s inception, unlike flow-based measures such as abnormal
+              capital investment or asset growth, which span only one to three years.</p>
+            <p><strong>Fun fact:</strong> Harvard’s Shareholder Rights Project treats staggered boards as inherently
+              poor governance and campaigns to abolish them at public companies, yet Harvard’s own top governing
+              board is staggered, a structure it defends as a way to “balance continuity and change.”</p>
+          </div>
+        </details>
+        <details class="degree">
+          <summary>Data Analytics for Accounting</summary>
+          <div>
+            <p><a href="https://willamette.pages.dev/tech-stack" target="_blank" rel="noopener">Slides</a></p>
+          </div>
+        </details>
+        <details class="degree">
+          <summary>Propensity Score Matching</summary>
+          <div>
+            <p>…</p>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <h2>Honors</h2>
+    <p>I received a University Fellowship from Yale University for my PhD and a scholarship from the
+      Singapore-MIT Alliance for my master’s degree. As an undergraduate, I was at Carnegie Mellon University for a
+      year, supported by the Bechtel Grant.</p>
+
+    <h2>Courses</h2>
+    <ul>
+      <li>Accounting for Managers (MBA)</li>
+      <li>Accounting for Decision Making (MBA)</li>
+      <li><a href="https://www.youtube.com/watch?v=w_zwUoqRDKQ" target="_blank" rel="noopener">Automation, Coding,
+        and Computational Thinking for Managers</a> (MBA)</li>
+      <li>Financial Statement Analysis and Equity Valuation (MBA)</li>
+    </ul>
+
+  </main>
+</body>
+</html>
