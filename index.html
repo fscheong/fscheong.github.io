@@ -85,6 +85,22 @@
     }
     a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
+    /* The links under the name, set apart by a small dot */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      margin: -0.2rem 0 0.8rem;
+    }
+    .links a + a::before {
+      content: "·";
+      display: inline-block;
+      padding: 0 0.6rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .links a { text-decoration-color: transparent; }
+    .links a:hover { text-decoration-color: var(--accent); }
+
     strong {
       font-weight: 400;
       font-variant: small-caps;
@@ -139,6 +155,12 @@
 <body>
   <main>
     <h1>Foong Soon Cheong</h1>
+    <nav class="links">
+      <a href="https://scholar.google.com/citations?user=JSAW60UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://orcid.org/0000-0003-3853-4625" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://www.youtube.com/fscheong" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://my.willamette.edu/people/fscheong" target="_blank" rel="noopener">University Profile</a>
+    </nav>
 
     <h2>Education</h2>
     <details class="degree" open>
