@@ -53,17 +53,31 @@
       font-weight: 400;
       line-height: 1.15;
     }
-    /* The page's one rule: a hairline under the name, fading out to the right */
-    h1::after {
+    /* The name with the logo beside it, and the page's one rule under both */
+    .title {
+      display: grid;
+      grid-template-columns: minmax(0, auto) auto; /* on a phone the name wraps, so the logo stays beside it */
+      justify-content: start;
+      align-items: center;
+      column-gap: 0.9rem;
+      margin: 0 0 0.8rem;
+    }
+    .logo {
+      width: 3.6rem;
+      height: 3.6rem;
+    }
+    /* The rule: a hairline fading out to the right */
+    .title::after {
       content: "";
       display: block;
       height: 1px;
       margin-top: 0.6rem;
       background: linear-gradient(to right, var(--accent), transparent);
       opacity: 0.6;
+      grid-column: 1 / -1;
     }
     h1 {
-      margin: 0 0 0.8rem;
+      margin: 0;
       font-size: clamp(2.4rem, 7vw, 3.4rem);
       letter-spacing: 0.01em;
     }
@@ -85,20 +99,28 @@
     }
     a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-    /* The links under the name, set apart by a small dot */
+    /* The links under the name, set apart by small dots. Each dot sits before its link, and the row starts one dot's
+       width to the left, out of sight, so no line begins with a dot when the row wraps on a phone. */
     .links {
+      margin: -0.2rem 0 0.8rem;
+      overflow: hidden;
+    }
+    .links > div {
       display: flex;
       flex-wrap: wrap;
-      margin: -0.2rem 0 0.8rem;
+      margin-left: -1.3rem;
     }
-    .links a + a::before {
+    .links a {
+      position: relative;
+      margin-left: 1.3rem;
+      text-decoration-color: transparent;
+    }
+    .links a::before {
       content: "·";
-      display: inline-block;
-      padding: 0 0.6rem;
+      position: absolute;
+      left: -0.85rem;
       color: var(--muted);
-      text-decoration: none;
     }
-    .links a { text-decoration-color: transparent; }
     .links a:hover { text-decoration-color: var(--accent); }
 
     strong {
@@ -154,12 +176,18 @@
 </head>
 <body>
   <main>
-    <h1>Foong Soon Cheong</h1>
+    <header class="title">
+      <h1>Foong Soon Cheong</h1>
+      <!-- An object, not an img, so the logo's own script can replay its animation every five minutes -->
+      <object class="logo" data="logo.svg" type="image/svg+xml" aria-label="Willamette"></object>
+    </header>
     <nav class="links">
-      <a href="https://scholar.google.com/citations?user=JSAW60UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
-      <a href="https://orcid.org/0000-0003-3853-4625" target="_blank" rel="noopener">ORCID</a>
-      <a href="https://www.youtube.com/fscheong" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://my.willamette.edu/people/fscheong" target="_blank" rel="noopener">University Profile</a>
+      <div>
+        <a href="https://scholar.google.com/citations?user=JSAW60UAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://orcid.org/0000-0003-3853-4625" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://www.youtube.com/fscheong" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://my.willamette.edu/people/fscheong" target="_blank" rel="noopener">University Profile</a>
+      </div>
     </nav>
 
     <h2>Education</h2>
