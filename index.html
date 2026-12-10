@@ -54,17 +54,20 @@
       line-height: 1.15;
     }
     /* The name with the logo beside it, and the page's one rule under both */
+    /* The name's size follows the screen's width on a phone, and the logo's follows the name's, so the two always
+       fit on one line */
     .title {
       display: grid;
-      grid-template-columns: minmax(0, auto) auto; /* on a phone the name wraps, so the logo stays beside it */
+      grid-template-columns: auto auto;
       justify-content: start;
       align-items: center;
-      column-gap: 0.9rem;
+      column-gap: 0.3em;
       margin: 0 0 0.8rem;
+      font-size: clamp(1.6rem, 9vw, 3.4rem);
     }
     .logo {
-      width: 3.6rem;
-      height: 3.6rem;
+      width: 1.08em;
+      height: 1.08em;
     }
     /* The rule: a hairline fading out to the right */
     .title::after {
@@ -78,7 +81,8 @@
     }
     h1 {
       margin: 0;
-      font-size: clamp(2.4rem, 7vw, 3.4rem);
+      font-size: 1em;
+      white-space: nowrap;
       letter-spacing: 0.01em;
     }
     h2 {
