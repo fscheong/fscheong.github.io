@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 21 120 120" role="img" aria-label="Yale">
+  <style>
+    :root { color-scheme: light dark; --blue: #00356b; --shine: #eaf2fc; }
+    @media (prefers-color-scheme: dark) { :root { --blue: #7fa6d6; --shine: #f4f8fd; } }
+    * { transform-box: view-box; transform-origin: 80px 80px; }
+    .art { fill: var(--blue); }
+    .ring, .ripple { fill: none; stroke: var(--blue); }
+    .ring { stroke-width: 1.6; stroke-dasharray: 1; transform: rotate(-90deg);
+      animation: draw 1.2s cubic-bezier(.65,0,.35,1) both, fade .9s 2.6s ease-in both; }
+    .ring.inner { opacity: .55; }
+    .ring.outer { opacity: .3; animation-name: draw-back, fade; animation-delay: .15s, 2.6s; }
+    .shield { animation: spin 3.2s .3s both; }
+    .y { animation: write 1s 2.7s cubic-bezier(.65,0,.35,1) both; }
+    .ripple { stroke-width: 1.2; opacity: 0; animation: ripple 1.8s 3.3s cubic-bezier(.16,1,.3,1) both; }
+    .ripple + .ripple { animation-delay: 3.65s; }
+    #sheen stop { stop-color: var(--shine); }
+    .sheen { fill: url(#sheen); animation: sweep 1.3s 3.7s cubic-bezier(.45,0,.25,1) both; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes draw-back { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }
+    @keyframes fade { to { opacity: 0; } }
+    @keyframes spin {
+      from { opacity: 0; transform: rotate(-720deg) scale(.35); animation-timing-function: cubic-bezier(.2,.55,.3,1); }
+      12% { opacity: 1; }
+      70% { transform: rotate(9deg) scale(1); animation-timing-function: ease-in-out; }
+      82% { transform: rotate(-3.5deg); animation-timing-function: ease-in-out; }
+      92% { transform: rotate(1.2deg); animation-timing-function: ease-in-out; }
+      to { transform: none; }
+    }
+    @keyframes write { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+    @keyframes ripple { from { opacity: .5; transform: scale(.4); } to { opacity: 0; transform: scale(1.4); } }
+    @keyframes sweep { from { transform: translateX(-40px) skewX(-20deg); } to { transform: translateX(220px) skewX(-20deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .ring, .ripple, .sheen { display: none; } }
+  </style>
+  <defs>
+    <linearGradient id="sheen">
+      <stop offset="0" stop-opacity="0"/>
+      <stop offset="0.5" stop-opacity="0.85"/>
+      <stop offset="1" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="shape">
+      <use href="#shield"/>
+      <use href="#y"/>
+    </clipPath>
+  </defs>
+  <circle class="ring inner" cx="80" cy="80" r="53" pathLength="1"/>
+  <circle class="ring outer" cx="80" cy="80" r="59" pathLength="1"/>
+  <!-- A heraldic shield, drawn as a band: the outer outline with the inner one cut out -->
+  <path id="shield" class="art shield" fill-rule="evenodd"
+    d="M44,37 H116 V77 C116,103 99,118 80,126 C61,118 44,103 44,77 Z
+       M50,43 H110 V77 C110,99 96,112 80,119.4 C64,112 50,99 50,77 Z"/>
+  <!-- A serif Y, with thick arms and a stem -->
+  <path id="y" class="art y"
+    d="M59,55 H72 V58 H69.5 L80,74 L90.5,58 H88 V55 H101 V58 H97.5 L83.4,79.5 V96 H88 V99 H72 V96 H76.6 V79.5 L62.5,58 H59 Z"/>
+  <circle class="ripple" cx="80" cy="80" r="52"/>
+  <circle class="ripple" cx="80" cy="80" r="52"/>
+  <g clip-path="url(#shape)">
+    <rect class="sheen" x="-60" y="-20" width="50" height="200"/>
+  </g>
+  <!-- Replays the animation every five minutes, on the clock, as the Willamette logo does -->
+  <script><![CDATA[(function e(){setTimeout(()=>{for(const e of document.getAnimations()){e.cancel();e.play()}e()},3e5-Date.now()%3e5)})();]]></script>
+</svg>

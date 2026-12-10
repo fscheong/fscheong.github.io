@@ -62,6 +62,7 @@
       column-gap: 0.9rem;
       margin: 0 0 0.8rem;
     }
+    .logos { display: flex; gap: 0.5rem; }
     .logo {
       width: 3.6rem;
       height: 3.6rem;
@@ -178,8 +179,11 @@
   <main>
     <header class="title">
       <h1>Foong Soon Cheong</h1>
-      <!-- An object, not an img, so the logo's own script can replay its animation every five minutes -->
-      <object class="logo" data="logo.svg" type="image/svg+xml" aria-label="Willamette"></object>
+      <!-- Objects, not imgs, so each logo's own script can replay its animation every five minutes -->
+      <div class="logos">
+        <object class="logo" data="logo.svg" type="image/svg+xml" aria-label="Willamette"></object>
+        <object class="logo" data="logo-yale.svg" type="image/svg+xml" aria-label="Yale"></object>
+      </div>
     </header>
     <nav class="links">
       <div>
